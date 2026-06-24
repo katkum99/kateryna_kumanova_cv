@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kateryna Kumanova — Marketing Lead · Performance & Growth</title>
+<meta name="description" content="Kateryna Kumanova — Marketing Lead driving B2B fintech and B2C growth across EU and US markets, building AI agents that scale marketing.">
+<style>
+  :root {
+    --blue: #2563B0;
+    --blue-d: #1B4E96;
+    --navy: #1F3A4D;
+    --soft: #EAF1FA;
+    --soft-2: #F4F8FD;
+    --ink: #2b3440;
+    --muted: #6a7b8a;
+    --line: #e2e9f2;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(31,58,77,.08);
+    --shadow-h: 0 14px 44px rgba(37,99,176,.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink); line-height: 1.6; background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  .eyebrow { color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+  h2.title { font-size: 30px; color: var(--navy); margin: 8px 0 28px; line-height: 1.2; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 720px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); }
+  .brand .mark {
+    width: 34px; height: 34px; border-radius: 9px; background: var(--blue);
+    color: #fff; display: grid; place-items: center; font-size: 14px; letter-spacing: .5px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { color: var(--navy); font-weight: 600; font-size: 14px; }
+  .nav-links a:hover { color: var(--blue); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: #fff !important; font-weight: 700; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; transition: .2s; border: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--blue-d); transform: translateY(-1px); box-shadow: var(--shadow-h); }
+  .btn.ghost { background: transparent; color: var(--blue) !important; border: 1.5px solid var(--blue); }
+  .btn.ghost:hover { background: var(--soft); box-shadow: none; }
+
+  /* HERO */
+  .hero { background: linear-gradient(180deg, var(--soft) 0%, #fff 100%); padding: 72px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: 52px; line-height: 1.04; color: var(--navy); margin: 10px 0 16px; letter-spacing: -1px; }
+  .hero h1 span { color: var(--blue); }
+  .hero p.tag { font-size: 19px; color: var(--ink); max-width: 540px; margin-bottom: 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--navy); box-shadow: var(--shadow);
+  }
+  .chip b { color: var(--blue); }
+  .portrait {
+    width: 100%; max-width: 320px; aspect-ratio: 1/1; margin-left: auto;
+    border-radius: 24px; overflow: hidden; filter: grayscale(100%);
+    box-shadow: var(--shadow-h); border: 1px solid var(--line);
+    background: #d5e3f5 url('photo.jpg') center 16%/cover no-repeat;
+  }
+
+  /* CARD GRID */
+  .grid { display: grid; gap: 18px; }
+  .g-2 { grid-template-columns: repeat(2,1fr); }
+  .g-3 { grid-template-columns: repeat(3,1fr); }
+  .g-4 { grid-template-columns: repeat(4,1fr); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow); transition: .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-h); border-color: #cfe0f4; }
+  .card .ico {
+    width: 42px; height: 42px; border-radius: 11px; background: var(--soft);
+    display: grid; place-items: center; margin-bottom: 14px; font-size: 20px;
+  }
+  .card h3 { color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 14px; }
+
+  /* AI section */
+  #ai { background: var(--soft-2); }
+  .toolrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .tool { background: #fff; border: 1px solid var(--line); color: var(--navy);
+    font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 10px; }
+  .tool b { color: var(--blue); }
+  .built {
+    margin-top: 30px; background: var(--navy); color: #fff; border-radius: var(--radius);
+    padding: 26px 28px; display: flex; align-items: center; gap: 18px; box-shadow: var(--shadow);
+  }
+  .built .big { font-size: 26px; }
+  .built p { font-size: 15px; color: #d7e3f2; }
+  .built b { color: #fff; }
+
+  /* RESULTS */
+  .metric { text-align: left; }
+  .metric .num { font-size: 38px; font-weight: 800; color: var(--blue); line-height: 1; letter-spacing: -1px; }
+  .metric .lbl { color: var(--navy); font-weight: 700; font-size: 14px; margin-top: 8px; }
+  .metric .src { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+  /* TIMELINE */
+  .job { border-left: 2px solid var(--line); padding: 0 0 28px 26px; position: relative; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: ""; position: absolute; left: -8px; top: 4px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--blue);
+  }
+  .job .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+  .job .role { font-weight: 800; color: var(--navy); font-size: 17px; }
+  .job .co { color: var(--blue); font-weight: 700; font-size: 14px; }
+  .job .date { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .job ul { margin: 10px 0 0; padding-left: 18px; }
+  .job li { font-size: 14.5px; color: var(--ink); margin-bottom: 5px; }
+  .job.minor { padding-bottom: 18px; }
+  .job.minor .role { font-size: 15px; }
+
+  /* SKILLS */
+  .skillblock { margin-bottom: 18px; }
+  .skillblock .h { color: var(--navy); font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+  .skilltags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stag { background: var(--soft); color: var(--blue-d); font-weight: 600; font-size: 13px;
+    padding: 7px 13px; border-radius: 999px; border: 1px solid #d8e6f6; }
+
+  /* SPLIT (edu + lang) */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .edu-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .edu-row:last-child { border: none; }
+  .edu-row .deg { font-weight: 700; color: var(--navy); font-size: 15px; }
+  .edu-row .meta { color: var(--muted); font-size: 13px; }
+  .langgrid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(180deg,#fff,var(--soft)); text-align: center; }
+  #contact h2 { font-size: 34px; color: var(--navy); margin-bottom: 14px; }
+  .contact-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+
+  footer { background: var(--navy); color: #b9cce0; text-align: center; padding: 28px 0; font-size: 13px; }
+  footer b { color: #fff; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .portrait { margin: 0 auto; max-width: 260px; }
+    .hero h1 { font-size: 40px; }
+    .g-3, .g-4, .g-2, .split { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><span class="mark">KK</span> Kateryna Kumanova</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#ai">AI</a>
+      <a href="#results">Results</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="CV_Kateryna_Kumanova_2026.pdf" download>↓ Download CV</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Marketing Lead · Performance &amp; Growth</div>
+      <h1>Kateryna <span>Kumanova</span></h1>
+      <p class="tag">I grow B2B fintech and B2C brands across <b>EU and US markets</b> — and build the <b>AI systems</b> that make marketing scale.</p>
+      <div class="hero-cta">
+        <a class="btn" href="CV_Kateryna_Kumanova_2026.pdf" download>↓ Download CV</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/kateryna-kumanova/" target="_blank">LinkedIn</a>
+        <a class="btn ghost" href="mailto:kateryna.kumanova@gmail.com">Email</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>6+ yrs</b> in marketing</div>
+        <div class="chip"><b>EU &amp; US</b> markets</div>
+        <div class="chip"><b>AI-native</b> operator</div>
+        <div class="chip"><b>8</b> languages</div>
+      </div>
+    </div>
+    <div class="portrait" role="img" aria-label="Portrait of Kateryna Kumanova"></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <div class="eyebrow">About</div>
+    <h2 class="title">Full-funnel marketer who builds her own tooling</h2>
+    <p class="lead">Marketing Lead with 6+ years driving B2B fintech and B2C jewellery growth across EU and US markets. I own the full lead-generation funnel — branding, performance, SEO, content and PR — and I build AI agents that scale marketing output to team level. I report into the CMO, coordinate content, design and development, and make decisions on data, not guesses.</p>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">AI-native marketing</div>
+      <h2 class="title">I don't just use AI — I build the systems</h2>
+      <p class="lead">At Kea I turned AI into a core part of the marketing function: designing, building and operating custom agents that compress team-sized workloads into fast, repeatable workflows.</p>
+    </div>
+    <div class="grid g-4" style="margin-top:30px">
+      <div class="card reveal"><div class="ico">🤖</div><h3>Custom AI agents</h3><p>Designed and operated specialized content agents backed by a RAG knowledge base for on-brand, fact-checked output.</p></div>
+      <div class="card reveal"><div class="ico">🔎</div><h3>AI SEO engine</h3><p>Built an AI-powered SEO content engine that scaled a new multi-page website — produced, fact-checked and shipped solo.</p></div>
+      <div class="card reveal"><div class="ico">📊</div><h3>AI across the funnel</h3><p>Research, analytics, lead qualification and reporting — augmented end-to-end so decisions stay fast and data-driven.</p></div>
+      <div class="card reveal"><div class="ico">⚡</div><h3>Built with AI</h3><p>This site and my CV were designed and built with Claude Code — proof, not just a claim.</p></div>
+    </div>
+    <div class="toolrow reveal">
+      <span class="tool"><b>Claude Code</b></span>
+      <span class="tool">Agent design</span>
+      <span class="tool">Prompt workflows</span>
+      <span class="tool">RAG</span>
+      <span class="tool">Marketing automation</span>
+      <span class="tool">GA4 + Search Console</span>
+      <span class="tool">Meta &amp; LinkedIn Ads</span>
+      <span class="tool">HubSpot</span>
+    </div>
+    <div class="built reveal">
+      <div class="big">⚡</div>
+      <p><b>Tech-oriented by default.</b> I'm comfortable in the tools, the data and the automation layer — I ship marketing infrastructure, not just campaigns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Selected results</div>
+      <h2 class="title">Numbers I've moved</h2>
+    </div>
+    <div class="grid g-4" style="margin-top:8px">
+      <div class="card metric reveal"><div class="num">+42</div><div class="lbl">B2B SQL leads / month</div><div class="src">at 39% conversion · Kea</div></div>
+      <div class="card metric reveal"><div class="num">+38.7%</div><div class="lbl">Organic search growth</div><div class="src">+34.1% impressions · INQUD</div></div>
+      <div class="card metric reveal"><div class="num">600K</div><div class="lbl">Organic Instagram reach</div><div class="src">single account · Kea</div></div>
+      <div class="card metric reveal"><div class="num">+14%</div><div class="lbl">Sales via influencer mktg</div><div class="src">$22K budget saved · ItsHot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Experience</div>
+      <h2 class="title">Where I've delivered</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="job">
+        <div class="top"><div><span class="role">Marketing Lead · Lead Generation</span> <span class="co">— Kea, B2B Fintech (remote)</span></div><span class="date">Oct 2025 – Jun 2026</span></div>
+        <ul>
+          <li>Led the lead-generation direction reporting to the CMO, coordinating content, design, development and external contractors; owned the B2B acquisition funnel end-to-end (ICP, paid-media contractor management on LinkedIn &amp; Meta, ad creative, landing pages, analytics &amp; reporting).</li>
+          <li>Designed, built and operated custom AI agents across content, SEO, research and analytics.</li>
+          <li>Owned content across 4 channels (LinkedIn, Instagram, Facebook, Telegram); grew LinkedIn +30%, reached up to 600K organic Instagram views.</li>
+          <li>Owned the investor pitch-deck process and full coordination of EU/US event presence (ICP-aligned calendar, materials, merch).</li>
+          <li>Ran PR end-to-end and built partner/contractor relationships and the ICP behind partner targeting.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><div><span class="role">Marketing Manager</span> <span class="co">— INQUD, Poland (remote)</span></div><span class="date">Mar 2025 – Sep 2025</span></div>
+        <ul>
+          <li>Orchestrated all marketing processes: PR, sales-team and contractor-team management, and budgets.</li>
+          <li>Performance marketing via Meta Ads — +85 leads/month at a steady 23% B2B SQL conversion.</li>
+          <li>SEO: +38.7% organic search, +34.1% impressions; Top-10 keywords to 151 (+40), Top-3 tripled (11→35).</li>
+          <li>Revamped 8 site pages, launched 2 product pages, ran PR, and grew an Instagram account to 117.3K organic views in month one.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><div><span class="role">Marketing Manager</span> <span class="co">— ItsHot Jewelry, New York, USA (remote)</span></div><span class="date">Aug 2023 – Mar 2025</span></div>
+        <ul>
+          <li>Led brand, SMM and visual strategy for a New York B2C brand — deep fluency in US consumer behavior and the American market.</li>
+          <li>Directed external teams (content, PR agency, web dev) as a single marketing function.</li>
+          <li>Owned influencer marketing end-to-end: +14% sales, $22,000 budget saved.</li>
+          <li>Built steady lead generation via always-on paid social; onboarded 4 strategic partners.</li>
+        </ul>
+      </div>
+
+      <div class="job minor">
+        <div class="top"><div><span class="role">Account Manager &amp; Academic Advisor</span> <span class="co">— Admission Academy, Milan</span></div><span class="date">Jan – Aug 2023</span></div>
+        <ul><li>B2C client communications and university partnerships — 20 new clients, scholarships for 10 of 12 mentored applicants.</li></ul>
+      </div>
+
+      <div class="job minor">
+        <div class="top"><div><span class="role">SMM Manager &amp; Speaking Club Team Lead</span> <span class="co">— TREX-EVS, Izmir</span></div><span class="date">Dec 2021 – Sep 2022</span></div>
+        <ul><li>Built social-media and brand strategy from scratch; led educational events as brand speaker.</li></ul>
+      </div>
+
+      <div class="job minor">
+        <div class="top"><div><span class="role">Marketing &amp; SMM Assistant</span> <span class="co">— Privilegia, Odesa</span></div><span class="date">2020 – 2021</span></div>
+        <ul><li>Developed brand and social strategy from scratch; ran competitor/audience research; led designers on content.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--soft-2)">
+  <div class="wrap reveal">
+    <div class="eyebrow">Skills</div>
+    <h2 class="title">Toolkit</h2>
+    <div class="skillblock">
+      <div class="h">AI &amp; Automation</div>
+      <div class="skilltags">
+        <span class="stag">Claude Code automations</span><span class="stag">AI agent design &amp; ops</span><span class="stag">Prompt workflows</span><span class="stag">RAG</span><span class="stag">AI-native marketing</span>
+      </div>
+    </div>
+    <div class="skillblock">
+      <div class="h">Growth</div>
+      <div class="skilltags">
+        <span class="stag">Performance marketing</span><span class="stag">Lead generation</span><span class="stag">SEO</span><span class="stag">Content strategy</span><span class="stag">Email marketing</span><span class="stag">PR</span><span class="stag">A/B testing</span>
+      </div>
+    </div>
+    <div class="skillblock">
+      <div class="h">Tools</div>
+      <div class="skilltags">
+        <span class="stag">Meta &amp; LinkedIn Ads</span><span class="stag">GA4 + Search Console</span><span class="stag">HubSpot</span><span class="stag">ClickUp</span><span class="stag">Jira</span><span class="stag">Figma</span>
+      </div>
+    </div>
+    <div class="skillblock">
+      <div class="h">Leadership</div>
+      <div class="skilltags">
+        <span class="stag">Cross-functional &amp; contractor management</span><span class="stag">Project management</span><span class="stag">Multicultural communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + LANGUAGES -->
+<section id="edu">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Education</div>
+      <h2 class="title" style="font-size:24px">Academic background</h2>
+      <div class="edu-row"><div class="deg">MSc, Entrepreneurship &amp; Innovation</div><div class="meta">Università degli Studi di Padova, Italy · 2022–2025 · GPA 28.5/30</div></div>
+      <div class="edu-row"><div class="deg">MSc, Economy &amp; Enterprise Development Strategy</div><div class="meta">Odesa National Economic University · 2020–2021 · GPA 97.6/100</div></div>
+      <div class="edu-row"><div class="deg">BSc, Enterprise Economy &amp; Business Management</div><div class="meta">Odesa National Economic University · 2016–2020 · GPA 99.5/100</div></div>
+      <div class="edu-row"><div class="meta"><em>Exchange:</em> Universidad Carlos III de Madrid (2023–24) · Freie Universität Berlin (2021)</div></div>
+      <p style="margin-top:14px"><a href="https://drive.google.com/drive/folders/1nYg3ZXrFSIiweTlgognV-RwUpl1Ont95" target="_blank">→ Certificates &amp; badges</a></p>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Languages</div>
+      <h2 class="title" style="font-size:24px">8 languages</h2>
+      <div class="langgrid">
+        <span class="stag">Ukrainian — native</span><span class="stag">English — C1</span><span class="stag">Russian — C2</span><span class="stag">Bulgarian — C1</span><span class="stag">Spanish — A2</span><span class="stag">French — A2</span><span class="stag">Chinese — A2</span><span class="stag">German — A1</span>
+      </div>
+      <div class="eyebrow" style="margin-top:26px">Interests</div>
+      <div class="langgrid" style="margin-top:10px">
+        <span class="stag">Photography</span><span class="stag">Running</span><span class="stag">Pilates</span><span class="stag">Travelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's build something that scales.</h2>
+    <p class="lead" style="margin:0 auto">Based in Madrid · open to remote &amp; relocation · fluent across EU and US markets.</p>
+    <div class="contact-cta">
+      <a class="btn" href="mailto:kateryna.kumanova@gmail.com">✉ kateryna.kumanova@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/kateryna-kumanova/" target="_blank">LinkedIn</a>
+      <a class="btn ghost" href="CV_Kateryna_Kumanova_2026.pdf" download>↓ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Kateryna Kumanova · Designed &amp; built with <b>Claude Code</b></div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
